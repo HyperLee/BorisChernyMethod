@@ -1,0 +1,101 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Boris Cherny 如何使用 Claude Code｜12 個 AI Agent 工作方法</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:78px}body{margin:0;background:#f9f8f3;color:#192f35;font:17px/1.85 system-ui,"PingFang TC",sans-serif;overflow-wrap:anywhere}a{color:inherit;text-underline-offset:5px}a:hover{color:#b74825}header,footer{background:#163238;color:white}main,.wrap,nav{width:min(1120px,90%);margin:auto}nav{display:flex;align-items:center;gap:24px;height:58px;font-size:14px}nav a{text-decoration:none}nav a:first-child{margin-right:auto;font:bold 15px monospace}aside{position:sticky;top:0;z-index:3;background:#f9f8f3f7;border-bottom:1px solid #bccbc6}.hero,article{display:grid;grid-template-columns:1.28fr 1fr;gap:6%;align-items:center;padding:66px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(38px,4.6vw,68px);line-height:1.23;letter-spacing:-.04em;margin:20px 0 26px}h1 em{font-style:normal;color:#ffad83}header p,footer p{color:#d5e3de;max-width:44em}small,summary,.label{font:600 13px/1.6 ui-monospace,monospace;letter-spacing:.07em;color:#147168}header small,footer small{color:#90d8c5}svg{display:block;width:100%;height:auto}svg text{fill:#fff;font:600 16px system-ui}svg .hint{font-size:13px;fill:#afd7ce}svg .big{font:bold 22px system-ui;fill:#14383a}h2{font-size:30px;line-height:1.4;margin:10px 0 18px}section{padding:44px 0}#index{display:grid;grid-template-columns:repeat(4,1fr);gap:0 26px}#index a{padding:12px 0;border-bottom:1px solid #ccd5d0;text-decoration:none;font-weight:550}b.num{color:#af4827;font:600 15px monospace;margin-right:14px}article{border-top:1px solid #9eafaa;align-items:start}article p+p{margin-top:15px}article p{color:#32484b}blockquote{font:italic 22px/1.45 Georgia,serif;color:#9d4123;border-left:3px solid #dc724b;margin:0 0 20px;padding-left:16px}figure{margin:0;background:radial-gradient(#cadad4 .8px,transparent .9px) 0 0/14px 14px,#edf3ee;padding:26px;border-radius:16px;align-self:center;text-align:center;font-size:15px}figcaption{font-size:14px;letter-spacing:.1em;color:#285e57;margin-bottom:20px;font-weight:bold}figure div,.flow span{background:#fff;border:1px solid #b9cec7;border-radius:8px;padding:9px 12px;font-weight:550}figure div+div{margin-top:10px}.flow{display:flex;flex-direction:column;align-items:center}.flow span{width:90%}.flow i{font:20px/1.35 monospace;color:#297569}.flow span:first-child,.focus{background:#1e5754;color:white}.flow span:last-child{background:#ffdec9;border-color:#ecb894}.bar{height:32px;background:linear-gradient(90deg,#22776e 95%,#f38e58 95%);margin:20px 0;border:0}.split{display:flex;justify-content:space-between;border:0;padding:0;background:none;gap:10px}.split strong:last-child{color:#a24424}.branch{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:none;border:0;padding:0}.branch div{margin:0}.branch div:last-child{background:#ffdec9}.k{display:block;color:#1b7066;font-size:14px}footer .wrap{padding:52px 0}footer a{display:inline-block;margin:18px 22px 0 0;color:#ace3d6;font-size:15px}footer a:hover{color:white}footer .note{font-size:14px;margin-top:26px;padding-top:22px;border-top:1px solid #486066}code{font-size:.92em;color:#105f59}
+@media(max-width:850px){.hero,article{grid-template-columns:1fr;gap:28px;padding:38px 0}svg,figure{max-width:500px;margin:auto;width:100%}#index{grid-template-columns:1fr 1fr}h2{font-size:26px}}
+@media(max-width:540px){nav{gap:13px;font-size:13px}nav a:first-child{font-size:12px}#index{font-size:14px;gap:0 10px}b.num{font-size:13px;margin-right:6px}figure{padding:20px 12px}body{font-size:16px}h1{font-size:9.4vw}}
+@media print{aside{display:none}article,figure{break-inside:avoid}*{print-color-adjust:exact}article{padding:22px 0}body{font-size:12pt}}
+footer summary{color:#ace3d6;cursor:pointer;margin-top:18px}figure p{margin:14px 0 8px}article,figure{min-width:0}</style>
+<body id="top"><aside><nav><a href="#top">✳　BORIS CHERNY</a><a href="#map">總覽</a><a href="#list">12 個方法</a><a href="#end">來源</a></nav></aside>
+<header><div class="wrap hero"><div><small>AI AGENTS　 /　 工作方法圖解</small><h1>Boris Cherny<br>如何使用<br><em>Claude Code</em></h1>
+<p>Boris 在 2024 年創造了 Claude Code。隨著工具和模型演進，他也改變了自己的工作方式。以前，他在終端機分頁間來回切換，逐一替 Claude 排除障礙。現在，他交付更完整的任務，讓 Claude 自行協調工作，需要協助時再找他。</p></div>
+<svg id="map" viewBox="0 0 440 398" role="img" aria-label="跨章概念整理，並非固定流程。Boris 交付目標，Claude 協調子代理，可取得脈絡、執行工作並驗證成果。調校時反覆測試，需要協助時找 Boris。">
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#8ad4c4"/></marker></defs>
+<g fill="none" stroke="#8ad4c4" stroke-width="1.7" marker-end="url(#arr)"><path d="M205 71V135"/><path d="M304 172H395V40H306" stroke-dasharray="5 5"/><path d="M107 172H55V256"/><path d="M205 210V256"/><path d="M302 184H350V256"/><path d="M55 308V344H193"/><path d="M205 308V340"/><path d="M350 308V344H217"/><path d="M205 351V376H11V150H107" stroke-dasharray="5 5"/></g>
+<rect x="105" y="9" width="200" height="62" rx="31" fill="#ffc09b"/><rect x="107" y="136" width="197" height="74" rx="13" fill="#94dccc"/>
+<g text-anchor="middle"><text class="big" x="205" y="48">Boris</text><text class="hint" x="154" y="107">交付目標</text><text class="hint" x="345" y="87">需要協助</text><text class="hint" x="345" y="108">找 Boris</text><text class="big" x="205" y="168">Claude</text><text x="205" y="192" style="fill:#214644;font-size:14px">協調多個子代理</text>
+<g fill="#25474e" stroke="#6a9992"><rect x="19" y="257" width="105" height="51" rx="9"/><rect x="147" y="257" width="116" height="51" rx="9"/><rect x="287" y="257" width="126" height="51" rx="9"/></g>
+<text x="71" y="289">取得脈絡</text><text x="205" y="289">執行工作</text><text x="350" y="289">驗證結果</text><circle cx="205" cy="345" r="5" fill="#ffad83"/><text x="311" y="382" class="hint">調校時反覆測試</text></g></svg></div></header>
+<main><section id="list"><small>CONTENTS　 /　 依原文順序</small>
+<h2>12 個工作方法</h2><div id="index"><a href="#m1"><b class="num">01</b>Projects 與 Tag</a><a href="#m2"><b class="num">02</b>雲端執行</a><a href="#m3"><b class="num">03</b>自動授權</a><a href="#m4"><b class="num">04</b>端對端驗證</a><a href="#m5"><b class="num">05</b>排程維護</a><a href="#m6"><b class="num">06</b>交代目標</a><a href="#m7"><b class="num">07</b>工具與 MCP</a><a href="#m8"><b class="num">08</b>團隊原則</a><a href="#m9"><b class="num">09</b>審查與核准</a><a href="#m10"><b class="num">10</b>效能優化</a><a href="#m11"><b class="num">11</b>影片與圖解</a><a href="#m12"><b class="num">12</b>任務規模</a></div></section>
+<article id="m1"><div><small><b class="num">01 / 12</b>Projects 與 Tag</small>
+<h2>把大任務交給 Projects</h2>
+<p>以前 Boris 為同一個程式庫準備多份工作副本，開好幾個終端機分頁，輪流確認哪個 Claude 卡住了。每一次切換都得重新接上思路，最後光是照看工作就耗掉不少注意力。</p>
+<p>現在他同時照看少數幾個 Project，每個都交付一件較大的工作。Claude 協調子代理執行，遇到需要協助的地方才找他。依他的經驗，這樣一次能完成比單一工作階段更多的工作，他也不必頻繁介入。</p>
+<p>他估計 95% 的工作在 Projects 完成，其餘 5% 透過 Slack 裡的 Tag 處理。他提到可以從 Claude 桌面版的 Code 分頁建立 Project。他很少再用命令列，也特別提到，仍有不少同事偏愛那種方式。</p></div>
+<figure><figcaption>Boris 個人的工作分布</figcaption><div class="bar"></div><div class="split"><strong>Projects 95%</strong><strong>Slack · Tag 5%</strong></div></figure>
+</article>
+<article id="m2"><div><small><b class="num">02 / 12</b>雲端執行</small>
+<h2>讓工作在筆電闔上後繼續</h2>
+<p>在本機平行執行時，他得讓電腦一直開著、清理舊的 Git 工作樹，還遇過太多 TypeScript 編譯程序同時跑，導致電腦當機。工作能持續多久，直接受限於筆電的狀態。</p>
+<p>發文前約半年，他把日常開發移到雲端。完成初始設定後，Claude 能在無人看管時連續工作數小時、數天，甚至數週。他保留本機工作階段，只處理必須在這台電腦上執行的工作，例如排查 Wi-Fi 變慢的原因、清理硬碟。</p></div>
+<figure><figcaption>執行位置</figcaption><div><span class="k">雲端</span>一般開發、長時間任務</div><div><span class="k">本機</span>Wi-Fi 排查、硬碟清理</div></figure>
+</article>
+<article id="m3"><div><small><b class="num">03 / 12</b>自動授權</small>
+<h2>讓另一個 Claude 判斷工具請求</h2>
+<p>Boris 說他所有工作都使用 Auto mode。由第二個 Claude 判斷是否允許工具呼叫，執行工作的 Claude 就能持續跑得更久，減少等待他逐次確認的時間。</p>
+<p>依他發文時的說法，所有方案都已預設包含這項功能，無須另付費。他認為 Auto mode 通常能放行他自己也會同意的指令，而且用得越多，判斷越準。</p>
+<p>若本來應放行的請求被擋下，他建議用 <code>/permissions</code> 指定只允許這一次，或讓後續同類請求也能通過。</p></div>
+<figure><figcaption>Auto mode 如何判斷</figcaption><div class="focus">第二個 Claude 審核工具呼叫</div>↙　　　　　↘<div class="branch"><div>允許<br>執行工具</div><div>拒絕<br>擋下這次呼叫</div></div>
+<p>若該放行卻被擋下，可用 <code>/permissions</code><br>放行一次或往後都允許</p></figure>
+</article>
+<article id="m4"><div><small><b class="num">04 / 12</b>端對端驗證</small>
+<h2>讓 Claude 親自檢查成果</h2><blockquote lang="en">“I give Claude a way to check its work”</blockquote>
+<p>Boris 認為，即使模型進步了，這一點仍和一年前同樣重要。Claude 要能跑起實際產品，從操作一路看到結果，這有助於發現錯誤、測試邊界情況，並修正畫面不一致之處。</p>
+<p>他建議把驗證步驟寫成名為 verify 的技能，放在相關目錄的 <code>.claude/skills/</code> 下。同一個程式庫可依功能放置多份技能，也能分層放置，讓 Claude 在不同工作範圍找到適用的檢查方式。</p></div>
+<figure><figcaption>驗證途徑</figcaption><div><span class="k">iOS</span>桌面版內建模擬器</div><div><span class="k">網站</span>Claude 的 Chrome 擴充功能</div><div><span class="k">服務</span>Docker 容器</div></figure>
+</article>
+<article id="m5"><div><small><b class="num">05 / 12</b>排程維護</small>
+<h2>把每週維護交給 Routines</h2><blockquote lang="en">“I use routines a ton”</blockquote>
+<p>有些工作今天清理完，下週還會再出現。Boris 透過 Routines 設定排程，讓 Claude 到時間就自行處理，省下每週重新交辦、追蹤的工夫。</p>
+<p>他的清單涵蓋移除無用程式碼、把已上線的實驗邏輯直接併入程式碼、更新文件，也包括用模糊測試找出當機問題、修復不穩定的測試、加快持續整合（CI）和縮小打包體積。他說要建立例行工作，直接告訴 Claude 或 Tag 即可，不必花很多時間雕琢提示詞。</p></div>
+<figure><figcaption>Boris 的每週維護安排</figcaption><section class="flow" style="padding:0"><span>向 Claude 或 Tag 交代工作</span><i>↓</i><span>設定每週排程</span><i>↓</i><span>每週自動執行維護</span></section></figure>
+</article>
+<article id="m6"><div><small><b class="num">06 / 12</b>交代目標</small>
+<h2>說清楚要什麼，留出做法的空間</h2>
+<p>舊模型需要他逐步指定操作，還要一路監看。現在他更像在跟同事交辦工作，用概括的方式說明想要的結果，讓 Claude 自己安排執行細節。</p>
+<p>他用不穩定的測試說明差別。如果規定把指定目錄下的每個單元測試跑五次、把結果寫進檔案、再交給另一個代理複查，最後仍得等人挑選要修的項目。他真正想要的是每週依 CI 紀錄全面找出問題，並修掉造成不穩定的根因。</p></div>
+<figure><figcaption>原文中修復不穩定測試的例子</figcaption><div><span class="k">成果</span>修復不穩定的根因</div><div><span class="k">依據</span>CI 的實際紀錄</div><div><span class="k">範圍</span>全部涵蓋</div><div><span class="k">頻率</span>每週</div></figure>
+</article>
+<article id="m7"><div><small><b class="num">07 / 12</b>工具與 MCP</small>
+<h2>先找出 Claude 少看了什麼</h2>
+<p>當 Claude 判斷失準或忽略全局時，Boris 會回頭想，Claude 當時還需要哪些資訊，才能做得更好？他發現，很多時候問題出在 Claude 缺少必要的背景資訊。</p>
+<p>他透過 MCP（模型上下文協定）連接團隊平常使用的工具，讓每個工作階段都能取得相關資訊。如此一來，程式碼以外的討論、系統狀態與數據，也能成為 Claude 判斷的依據。</p></div>
+<figure><figcaption>他在各工作階段提供的部分工具</figcaption><div>GitHub ＋ Slack</div><div>Datadog ＋ BigQuery</div><div>Google Docs</div>↘　↓　↙<div class="focus">MCP → 每個 Claude 工作階段</div></figure>
+</article>
+<article id="m8"><div><small><b class="num">08 / 12</b>團隊原則</small>
+<h2>把團隊的取捨寫進程式庫</h2>
+<p>除了日常工具提供的資訊，Boris 越來越重視團隊開發各項產品時遵循的原則。Boris 正在嘗試把產品原則、設計原則和威脅模型放進程式庫，讓成員與 Claude 共用同一份判斷依據。</p>
+<p>他尤其看重威脅模型。缺少威脅模型時，Claude 可能按最壞情況推斷，做出過度保守的決定。把安全考量寫明白，Claude 就更能按團隊的優先順序做取捨。</p></div>
+<figure><figcaption>共用文件</figcaption><div><span class="k">產品原則</span>docs/PRODUCT.md</div><div><span class="k">設計原則</span>docs/DESIGN.md</div><div><span class="k">威脅模型</span>docs/SECURITY.md</div></figure>
+</article>
+<article id="m9"><div><small><b class="num">09 / 12</b>審查與核准</small>
+<h2>把 PR 審查、修整與核准自動化</h2>
+<p>Boris 描述，Anthropic 當時多數的程式碼審查、後續修整與合併請求（PR）核准都由 Claude 處理。他所說的 stewarding 包含修好失敗的測試與建置、處理審查意見，讓 PR 具備合併條件。</p>
+<p>他個人的審查全都在 CI 執行，也有人偏好在 Claude Code 工作階段內審查。原文以 <code>/code-review medium</code> 說明如何指定審查投入程度。較低的設定速度更快、成本更低。</p>
+<p>依 Boris 的觀察，將審查自動化減輕了人的負擔。他認為 Claude 比人工審查得更全面，因此可靠性與品質也有所提升。</p></div>
+<figure><figcaption>Boris 提到的三類 PR 工作</figcaption><div><span class="k">程式碼審查</span>檢查變更內容</div><div><span class="k">跟進修整（stewarding）</span>修復測試與建置、處理審查意見</div><div><span class="k">PR 核准</span>批准合併請求</div></figure>
+</article>
+<article id="m10"><div><small><b class="num">10 / 12</b>效能優化</small>
+<h2>用實測結果決定何時達標</h2>
+<p>從 Opus 4.8 開始，Boris 常把 CI 耗時、打包體積和產品效能交給 Claude 優化。他特別強調要搭配<a href="#m4">第 4 點的端對端驗證</a>，因為 Claude 需要能量測瓶頸，也需要用完整流程重測每次修改的效果。</p>
+<p>他在原文舉了兩個交辦目標。第一個是讓 CI 耗時的第 90 百分位低於 5 分鐘，之後每週持續調校。第二個是從按下藍色按鈕到頁面載入完成少於 500 毫秒，反覆修改與測試，直到達標。</p></div>
+<figure><figcaption>原文的兩個效能目標</figcaption><div><span class="k">CI 耗時的第 90 百分位</span>低於 5 分鐘，每週持續調校</div><div><span class="k">點擊藍色按鈕到載入完成</span>少於 500 毫秒</div>
+<p>頁面載入時間的驗證方式</p><section class="flow" style="padding:0"><span>修改並實測</span><i>↓</i><span>若仍未達標，繼續調整與測試</span></section></figure>
+</article>
+<article id="m11"><div><small><b class="num">11 / 12</b>影片與圖解</small>
+<h2>用互動圖解追問設計取捨</h2>
+<p>初次接觸程式庫，或讓 Claude 建完複雜系統後，Boris 會請它製作解說影片和互動式作品（Artifacts），先從整體看懂程式碼各部分如何配合。</p>
+<p>他形容這像兩個人站在白板前討論。看完第一層說明，還能接著問核心系統如何運作、哪些決定最關鍵，以及選擇背後的代價。他也常把這些互動作品放進程式碼審查，和同事一起討論技術設計。</p></div>
+<figure><figcaption>解說材料的用途</figcaption><div><span class="k">掌握全貌</span>用影片與互動作品理解複雜系統</div><div><span class="k">向 Claude 追問</span>核心系統、關鍵決策與取捨</div><div><span class="k">和同事討論</span>在程式碼審查中分享互動作品</div></figure>
+</article>
+<article id="m12"><div><small><b class="num">12 / 12</b>任務規模</small>
+<h2>試著交付自己以為太難的工作</h2><blockquote lang="en">“I ask Claude for things that I think are too hard”</blockquote>
+<p>Boris 認為，人很容易沿用剛接觸語言模型時養成的習慣。他以 Opus 4 和 Opus 5.6 為例，說明自己對新版模型可承擔工作規模的看法已大幅改變。他建議下次交辦時，試著把原本想做的事再擴大一些。</p>
+<p>原文從修好一個測試談到修好整套測試並持續維護，從修一個錯誤談到監看回饋、逐一修復並驗證。範圍甚至可以擴到設計與建置整個系統，同時讓人隨時掌握關鍵架構決策、提供方向。若這次還做不到，他建議一兩個月後再試。</p></div>
+<figure><figcaption>Boris 舉出的三種任務擴展</figcaption><div><span class="k">修一個測試 → 修整套測試</span>修復後持續維護</div><div><span class="k">修一個錯誤 → 監看回饋佇列</span>逐一修復並驗證</div><div><span class="k">建一小部分 → 設計與建置整個系統</span>關鍵架構決策由人參與指導</div></figure>
+</article></main>
+<footer id="end"><div class="wrap"><small>結語　 /　 BORIS CHERNY</small>
+<h2>你又是怎麼使用 Claude Code 的？</h2>
+<p>Boris 在串文最後把問題交給讀者，邀請大家分享自己的做法。他在第一點談到 Projects 和命令列時也說過，每個人的習慣不同。這十二點記錄的是他發文當時的選擇。</p>
+<p class="note">依 Boris Cherny 的串文整理。繁體中文為意譯與解說，英文引句摘自原文。總覽綜合第 1、4、7、10、12 點，呈現人與 Claude 的分工。各圖為本文整理，並非 Boris 指定的固定流程。網友圖解僅作視覺參考。</p><details><summary>串文中 Boris 附上的連結</summary><a href="https://claude.com/resources/articles/auto-mode-default-in-claude-code">03 自動模式 ↗</a><a href="https://claude.ai/code#settings/plugins/yours">07 MCP 設定 ↗</a><a href="https://claude.dev/blog/solving-code-review-at-anthropic/">09 Anthropic 的審查方式 ↗</a><a href="https://claude.com/product/code-review">09 Code Review ↗</a><a href="https://claude.ai/code/cshk_01VZTty5FLrbx8apND1fHQ1ZV71VoPrsZAZu2qhLPSMsGz">11 Boris 的開源專案解說 ↗</a></details>
+<a href="https://x.com/bcherny/status/2135821781680509089">Boris Cherny 原文 ↗</a><a href="https://threadnavigator.com/thread/2135821781680509089/">完整串文轉載 ↗</a><a href="https://x.com/lannieFaFa/status/2135961227142840729/photo/1">lannieFaFa 圖解 ↗</a><a href="#top">回到頁首 ↑</a></div></footer></body></html>
