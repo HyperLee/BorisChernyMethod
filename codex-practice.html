@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Codex 實戰操作手冊｜Boris Cherny 的 12 個工作方法</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:82px}body{margin:0;background:#fbfaf5;color:#172f38;font:17px/1.88 system-ui,sans-serif;overflow-wrap:anywhere}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:#ffcc90;padding:5px 15px;border-radius:6px;font-weight:650;font-size:14px;color:#132e34}button:hover{background:#ffe0bb}a:focus-visible,button:focus-visible,pre:focus-visible{outline:3px solid #e58443;outline-offset:2px}
+.wrap{max-width:1160px;margin:auto;width:90%}nav{position:sticky;z-index:3;top:0;background:#fbfaf5;border-bottom:1px solid #d4dcd7}nav div,header,.refs{display:flex;align-items:center;gap:20px}nav div{height:62px;font-size:14px}nav strong{margin-right:auto;letter-spacing:1px}nav strong b{color:#bb4a20;font:900 18px monospace}#progress{background:#c95729;height:3px;position:absolute;bottom:-2px}
+.hero{background:#102f38;color:#fcf9ee}.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center;padding:66px 0}.eyebrow{font:700 14px/1.7 system-ui;letter-spacing:1.7px;color:#a54420}.hero .eyebrow{color:#ffcb98}h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,5vw,72px);line-height:1.24;letter-spacing:-.04em;margin:16px 0 20px}em{color:#8ce0c9;font-style:normal}.hero p{color:#d3e3e2;max-width:31em}.hero a{display:inline-block;margin-top:24px;color:#ffcf9e;font-weight:bold}svg{display:block;width:100%;max-width:460px;margin:auto}svg text{text-anchor:middle;fill:#fff;font:600 17px system-ui}svg .sm{font:14px system-ui;fill:#b8dad4}
+main.wrap{display:grid;grid-template-columns:225px minmax(0,790px);justify-content:space-between;gap:6%}aside{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow:auto;align-self:start;padding:14px 0}aside a{display:block;padding:4px 12px;font-size:15px;border-radius:5px}aside b{color:#a64421;margin-right:15px;font:14px monospace}aside a.on{background:#ddeeeb;color:#125d55;font-weight:bold}aside strong{display:block;margin:0 12px 8px;font-size:14px}article,section{padding:52px 0;border-bottom:1px solid #ccd9d6}h2{font-size:clamp(27px,3vw,37px);line-height:1.4;margin:9px 0 18px;letter-spacing:-.025em}h3{font-size:19px;margin:24px 0 10px}p+p{margin-top:14px}ol{list-style:none;padding:0;counter-reset:item;margin:12px 0}li{position:relative;padding-left:38px;margin:12px 0}li:before{position:absolute;left:0;top:3px;counter-increment:item;content:counter(item);color:#14665e;background:#e0efeb;width:26px;text-align:center;border-radius:100%;font:600 14px/26px system-ui}
+.code{background:#173640;color:#eef8f5;border-radius:12px;overflow:hidden;margin:24px 0 16px}header{justify-content:space-between;padding:12px 20px;font:600 14px/1.6 system-ui;color:#a8e4d8;border-bottom:1px solid #42606a}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:18px 21px;font:16px/1.85 ui-monospace,monospace}button{flex:none}.test{border-left:4px solid #d57238;padding:14px 20px;background:#f8efe2;font-size:16px}.test strong{display:block;color:#90401a}.refs{font-size:14px;flex-wrap:wrap;gap:14px;color:#14665e;margin-top:16px}.refs a,section a,footer a{text-decoration:underline;text-underline-offset:4px}section a{color:#14665e;font-weight:600}.route{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.route a{background:#e0efeb;border-radius:6px;text-decoration:none;padding:8px 14px;font-size:15px}.route a:hover{background:#c4e4db}label{font-weight:bold;display:block;margin:14px 0}textarea{display:block;width:100%;padding:10px 14px;font-weight:400;font-size:16px;border:1px solid #98acae;resize:vertical;border-radius:6px;margin-top:4px}footer{background:#102f38;color:#d4e4e3;padding:36px 0;font-size:15px}footer p{max-width:64em}footer a{color:#ffce9b}#status{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#125d55;color:white;border-radius:6px;padding:6px 18px}#status:empty{display:none}
+@media(max-width:880px){main.wrap{display:block}aside{position:static;max-height:none;display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #ccc;padding:22px 0}aside strong{grid-column:1/-1}aside a{padding:6px;font-size:14px}aside b{margin-right:7px}.hero .wrap{grid-template-columns:1fr;padding:38px 0;gap:24px}svg{max-width:380px}nav div{gap:13px}nav strong{font-size:12px}article,section{padding:35px 0}}
+@media(max-width:540px){nav strong span{display:none}nav div{font-size:13px;gap:10px}body{font-size:16px}pre{font-size:15px;padding:15px}.wrap{width:91%}h1{font-size:39px}header{padding:10px 14px}}
+@media print{nav,aside,button,.hero a,figure,svg,label,#status{display:none!important}main.wrap,.hero .wrap{display:block;width:100%}body,pre,.test{font-size:11pt}*{background:white!important;color:black!important}article,section,.hero .wrap{padding:16px 0}h1{font-size:28pt}h2{font-size:19pt}h2,h3,.eyebrow{break-after:avoid}.code,li,.test{break-inside:avoid}.code{border:1px solid #aaa}}
+.wide{overflow:auto;margin:18px 0;border:1px solid #cbdad5;border-radius:10px}.wide:focus-visible{outline:3px solid #d57238}table{border-spacing:0;width:100%;min-width:620px;font-size:15px;line-height:1.6;text-align:left}th,td{padding:12px 10px;vertical-align:top;border-bottom:1px solid #dce3de}th{white-space:nowrap;color:#155f59}th[scope=col]{background:#173640;color:white}tr:nth-child(odd){background:#eef4ef}article p a{color:#14665e;text-decoration:underline}code{font: .92em ui-monospace,monospace;background:#e6efec;padding:2px 4px}main>div{min-width:0}h3{line-height:1.5}textarea{font-family:inherit}aside a.on{border-left:3px solid #14665e}#builder .route button{background:#dceee8}#builder .route button:hover{background:#bfe3d9}
+@media print{.wide{overflow:visible}table{min-width:0;font-size:9pt}tr{break-inside:avoid}td,th{padding:5px}pre{white-space:pre-wrap}#builder .route{display:none}}
+</style>
+<body id="top"><nav><div class="wrap"><strong><b>›_</b> CODEX <span>／ 實戰操作手冊</span></strong><a href="#toc">目錄</a><a href="#builder">任務範本</a><a href="#sources">來源</a><a href="boris-cherny.html">原篇 ↗</a></div><i id="progress"></i></nav>
+<div class="hero"><div class="wrap"><div><div class="eyebrow">BORIS CHERNY　 /　12 個工作方法</div>
+<h1>把任務交給 <em>Codex</em><br>怎麼知道做對了？</h1>
+<p>從一個能重現的錯誤開始，練習交代目標、提供脈絡，讓 Codex 自己驗證結果。把需要你判斷的取捨，留在看得見的地方。</p><a href="#intro">從閱讀心得開始 ↓</a></div>
+<svg viewBox="0 0 440 316" role="img" aria-label="人定義目標，Codex 實作並驗證。失敗時修正重試，達標後交付證據，重大取捨回到人。">
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#8ce0c9"/></marker></defs>
+<g fill="none" stroke="#8ce0c9" stroke-width="2" marker-end="url(#a)"><path d="M165 48H273"/><path d="M355 80V221"/><path d="M275 258H167"/><path d="M275 238Q195 158 275 66" stroke-dasharray="5 5"/><path d="M84 223V85"/></g>
+<g fill="#1b444c" stroke="#80cdbc"><rect x="4" y="14" width="160" height="68" rx="34" fill="#ffcf9e" stroke="none"/><rect x="275" y="14" width="160" height="68" rx="10"/><rect x="275" y="223" width="160" height="68" rx="10"/><rect x="4" y="223" width="160" height="68" rx="34"/></g>
+<text x="84" y="54" style="fill:#102f38">人定義目標</text><text x="355" y="54">Codex 實作</text><text x="355" y="263">執行驗證</text><text x="84" y="263">交付證據</text>
+<g class="labels"><text class="sm" x="220" y="35">脈絡與限制</text><text class="sm" x="215" y="282">達標</text><text class="sm" x="179" y="155">失敗再修正</text><text class="sm" x="43" y="155">人審查</text><text class="sm" x="394" y="155">實測</text></g></svg></div></div>
+<main class="wrap" id="toc"><aside><strong>閱讀索引</strong><a href="#intro">閱讀心得</a><a href="#env">使用環境對照</a><a href="#m1"><b>01</b>Projects 與 Tag</a><a href="#m2"><b>02</b>雲端執行</a><a href="#m3"><b>03</b>自動授權</a><a href="#m4"><b>04</b>端對端驗證</a><a href="#m5"><b>05</b>排程維護</a><a href="#m6"><b>06</b>交代目標</a><a href="#m7"><b>07</b>工具與 MCP</a><a href="#m8"><b>08</b>團隊原則</a><a href="#m9"><b>09</b>審查與核准</a><a href="#m10"><b>10</b>效能優化</a><a href="#m11"><b>11</b>影片與圖解</a><a href="#m12"><b>12</b>任務規模</a><a href="#builder">編寫任務範本</a><a href="#end">導入與成效</a></aside><div>
+<section id="intro"><div class="eyebrow">閱讀心得　/　人與 AI 的分工</div><h2>我最想先改變的是驗收習慣</h2>
+<p>讀完 Boris 的分享，我想到一個常見場景。你請 AI 修好偶爾失敗的測試，它把等待時間從兩秒拉長到十秒，畫面終於全綠。可是事件究竟有沒有送達？如果我們只要求「讓測試通過」，這個問題就很容易被藏起來。</p>
+<p>我會先請 Codex 找出失敗的事件順序，再寫出能穩定重現的案例。這樣一來，工程師能把時間花在判斷正確行為，Codex 則能反覆執行、觀察與修正。當成果可驗證時，我才放心把工作從一個方法擴大到整個功能。</p>
+<h3>第一次使用，建議先試這三步</h3><div class="route"><a href="#m6">① 寫清楚目標</a><a href="#m4">② 建立驗證流程</a><a href="#m9">③ 用反例審查</a></div>
+<p>下文沿用原篇順序。章節編號可回看 Boris 的做法，操作步驟與提示詞是我為 Codex 設計的練習。功能依用戶端、方案及組織政策而異。複製範例前，請先換成自己的專案條件。</p></section><section id="env"><div class="eyebrow">開始之前　/　選擇工作環境</div><h2>先選操作介面，再選在哪裡執行</h2>
+<p>要在電腦上修 C# 專案，可以從桌面版、終端機或 IDE 開始。若希望筆電休眠後任務仍繼續，先確認任務已在 Cloud 啟動。介面決定在哪裡下指令，執行環境決定能讀到哪些檔案。</p><div class="wide" tabindex="0" role="region" aria-label="比較表，可左右捲動"><table><tr><th scope="col">操作</th><th scope="col">桌面版</th><th scope="col">CLI</th><th scope="col">IDE 擴充套件</th><th scope="col">網頁版</th></tr><tr><th scope="row">本機專案</th><td>開啟資料夾</td><td>進入目錄執行 codex</td><td>開啟工作區</td><td>無法直接讀本機目錄</td></tr><tr><th scope="row">Worktree</th><td>新對話選 Worktree</td><td>在 Git 工作樹內啟動</td><td>開啟工作樹資料夾</td><td>不管理本機工作樹</td></tr><tr><th scope="row">選用技能</th><td>ChatGPT 用 @</td><td>$ 或 /skills</td><td>$ 或 /skills</td><td>使用可用的外掛技能</td></tr><tr><th scope="row">AGENTS.md</th><td>本機專案規範</td><td>依工作目錄</td><td>依工作目錄</td><td>雲端程式庫內才讀得到該檔</td></tr><tr><th scope="row">管理排程</th><td>Scheduled</td><td>可準備與試跑</td><td>可準備與試跑</td><td>Scheduled</td></tr><tr><th scope="row">自動審核</th><td>權限選單</td><td>依設定與政策</td><td>依用戶端與政策</td><td>依執行環境</td></tr><tr><th scope="row">雲端工作</th><td>選 Cloud</td><td>先檢查版本支援</td><td>依擴充套件支援</td><td>選雲端環境</td></tr></table></div>
+<p>本頁的 Desktop 指 ChatGPT 桌面版中的 Codex。若選項缺失，先確認登入的工作區、用戶端版本及管理員政策。窄螢幕可左右捲動表格。</p>
+<h3>第一次操作先記下基準</h3><p>以下是終端機指令，請在已信任的 Git 專案根目錄逐行執行。沒有安裝 CLI 仍可使用桌面版。只有 .NET 專案才需要最後一行。</p><div class="code"><header>環境檢查　/　終端機<button type="button" class="copy">複製</button></header><pre tabindex="0">codex --version
+git status --short --branch
+git rev-parse --short HEAD
+dotnet --version</pre></div><p>確認目前分支、提交與未完成的工作。空白儲存庫尚無 HEAD，先記錄此狀態。下文「交給 Codex」可貼到對話，指令和檔案範本則依標題放到指定位置。複製按鈕只複製文字。</p><div class="route"><a href="#m1">平行開發</a><a href="#m3">設定權限</a><a href="#m5">定期執行</a><a href="#builder">產生任務</a></div></section><article id="m1"><div class="eyebrow"><a href="boris-cherny.html#m1">方法 01　/　Projects 與 Tag ↗</a></div>
+<h2>把一個功能交給一個對話</h2><p>Boris 從輪流照顧許多終端機，改成只跟進少數大任務。我會用「最後能否一起驗收」決定怎麼分工。前端、後端與測試若要一起才能證明功能可用，就讓同一個對話負責整合。</p><h3>在 Codex 裡怎麼做</h3>
+<ol><li>在桌面版 Projects 開啟專案資料夾，以使用者行為命名對話，例如「復原後仍能重做」。</li>
+<li>若另有獨立的重構工作，在同一 Git 專案另開 Worktree 對話。先確認兩邊起點一致，未提交的本機改動要另外核對。</li>
+<li>明確指定誰整合共用檔案。需要外部回饋時貼上已授權的 issue 內容或連結並確認能讀取，別假設 Slack 標記會自動轉成任務。</li></ol>
+<h3>桌面版實作｜分開修改，最後整合</h3>
+<ol>
+<li>開啟 Git 專案，在新對話輸入框下方選 <b>Worktree</b>，選擇起始分支。要帶入本機改動時確認起點選項，建立後用 <code>git status --short</code> 核對。</li>
+<li>送出任務，從該工作樹開啟終端機，執行 <code>git branch --show-current</code>。預設可能處於 detached HEAD，空白表示目前沒有附著在具名分支。</li>
+<li>想保留獨立分支時，在對話標頭選 <b>Create branch here</b>，檢查差異、測試，再依團隊流程提交。要回本機繼續，選 <b>Handoff</b> 移動對話與程式碼，先核對兩邊未提交的工作。</li>
+<li>若遇到分支已被使用，用 <code>git worktree list</code> 查出位置。回到原工作樹或使用另一個分支，整合後重跑跨功能案例。</li></ol>
+<p>想從 Slack 接手工作，可在支援事件觸發的網頁或行動版排程選定頻道，限定作者或是否納入討論串回覆。先用測試訊息確認只產生摘要。此功能依方案開放，桌面版沒有同樣的事件設定介面。<a href="#m5">查看排程限制</a></p>
+<div class="code"><header>交給 Codex　/　分工<button type="button" class="copy">複製</button></header><pre tabindex="0">請在此專案完成比較清單的復原與重做。先追蹤畫面按鈕與工具呼叫如何改變狀態，再讓兩個入口共用歷史紀錄。保留現有查詢行為。交付時列出變更檔案與兩個入口交錯操作的測試結果。若要改公開工具參數，先說明影響並等我決定。</pre></div>
+<div class="test"><strong>怎麼驗收</strong>手動加入 A → 工具加入 B → 畫面復原 → 工具重做。最後應有 A、B，順序也要相同。兩份各自通過的單元測試仍可能漏掉這個問題。</div>
+<div class="refs">官方說明　<a href="https://learn.chatgpt.com/docs/projects">Projects ↗</a><a href="https://learn.chatgpt.com/docs/environments/git-worktrees">Worktrees ↗</a></div></article>
+<article id="m2"><div class="eyebrow"><a href="boris-cherny.html#m2">方法 02　/　雲端執行 ↗</a></div>
+<h2>先證明換一台機器也能跑</h2><p>筆電闔上後，雲端可以繼續跑，但環境缺漏也會跟著放大。先交付一個能在乾淨環境重現的小任務，才值得把整晚的運算時間交出去。</p><h3>在 Codex 裡怎麼做</h3>
+<ol><li>在 Codex Cloud 選擇能存取目標程式庫的環境，確認分支、提交版本與依賴。重複使用時可建立並發布環境。</li>
+<li>檢查 global.json 與專案的 TargetFramework，準備相符的 SDK、套件來源及測試資料。敏感值透過環境管理，避免放入提示詞。</li>
+<li>先跑基準測試。只有本機才有的裝置、未同步檔案或內網服務，留在本機驗證並逐項註記。</li></ol>
+<div class="wide" tabindex="0" role="region" aria-label="比較表，可左右捲動"><table><tr><th scope="col">條件</th><th scope="col">Local</th><th scope="col">本機 Worktree</th><th scope="col">Cloud</th></tr><tr><th scope="row">運算位置</th><td>本機</td><td>同一台本機</td><td>雲端工作區</td></tr><tr><th scope="row">本機休眠後</th><td>暫停</td><td>暫停</td><td>雲端任務可繼續</td></tr><tr><th scope="row">檔案隔離</th><td>目前目錄</td><td>獨立目錄，共用 Git 資訊</td><td>每個任務獨立</td></tr><tr><th scope="row">未同步資料</th><td>目前檔案</td><td>依建立時的起點</td><td>先確認已帶入</td></tr><tr><th scope="row">平行工作</th><td>注意互相覆寫</td><td>適合獨立修改</td><td>適合環境可重現的工作</td></tr></table></div><h3>建立可重用的 Cloud 環境</h3>
+<ol>
+<li>新任務選 <b>Work in → Cloud → Select environment → Create environment</b>，也可從 Settings → Codex Cloud → Environments 進入。</li>
+<li>選擇程式庫並依提示連線，按 <b>Get started</b>。指定 SDK 版本、還原指令和測試所需服務。若還原失敗，先查套件來源、允許的網域及認證。</li>
+<li>在環境設定管理變數。需要對指定 HTTPS 服務提供憑證時，優先使用可限制目的網域的 Network secret。檢查分享範圍，勿把金鑰放入儲存庫或輸出。</li>
+<li>檢查設定報告及檔案，儲存後按 <b>Publish</b>。看到 Environment published 後選 <b>Start a new task</b>。用新任務驗證發布的環境，既有任務保有自己的檔案狀態。</li></ol>
+<div class="code"><header>交給 Codex　/　環境<button type="button" class="copy">複製</button></header><pre tabindex="0">請在雲端工作區先回報 git rev-parse --short HEAD 與 dotnet --version，再找出主要方案並還原、建置及執行既有測試。這次只做基準檢查，不修改追蹤檔案。若受限於套件來源或 SDK，回報第一個可重現的錯誤與缺少的條件，不輸出憑證。</pre></div>
+<div class="test"><strong>怎麼驗收</strong>比對本機與雲端的提交、SDK、通過及略過數量。雲端找不到測試時，即使指令成功也無法證明功能正常。</div>
+<div class="refs">官方說明　<a href="https://learn.chatgpt.com/docs/environments/cloud-environments">雲端環境 ↗</a></div></article>
+<article id="m3"><div class="eyebrow"><a href="boris-cherny.html#m3">方法 03　/　自動授權 ↗</a></div>
+<h2>讓低風險操作順利通過</h2><p>我會把「誰能執行操作」和「誰接受交付結果」分開處理。獨立審核器可以減少等待，卻無法替產品負責人決定哪些資料可以公開。</p><h3>在 Codex 裡怎麼做</h3>
+<ol><li>在用戶端查看可用的權限與核准設定。沙箱限制可觸及的資源，核准機制決定需要額外許可時交由誰判斷。</li>
+<li>若提供 Approve for me，可由另一個 AI 依請求與工作區政策審核。先在可還原的開發環境試行，仍要保留必要的存取限制。</li>
+<li>僅提供任務需要的權限。遇到拒絕，先查原因、縮小動作範圍。用唯讀帳號與受保護分支落實限制，別只靠提示詞。</li></ol>
+<h3>桌面版與 CLI 如何切換</h3><p>桌面版在輸入框下方開啟權限選單。選 <b>Approve for me</b> 交由 AI 審核，或選 <b>Ask for approval</b> 自行決定。標準設定下兩者使用相同的沙箱。查看對話內的核准或拒絕紀錄，已允許的操作可能直接執行。</p>
+<p>若 CLI 需要自動審核，可在使用者設定 <code>~/.codex/config.toml</code> 的頂層調整下列鍵。先記錄原值，修改既有鍵，避免重複定義或放入其他設定區段。這是使用者層級的變更，會影響其他專案。</p><div class="code"><header>config.toml　/　CLI 選用設定<button type="button" class="copy">複製</button></header><pre tabindex="0">approval_policy = &quot;on-request&quot;
+approvals_reviewer = &quot;auto_review&quot;</pre></div><p>重新啟動 CLI 後確認設定能載入，遇到需要核准的正常操作時檢查審核紀錄。<code>approval_policy = "never"</code> 不會送出互動核准請求，也不會解除沙箱限制。若設定無效，檢查工作區政策。要回復時還原原有鍵值，重新開啟工作階段。</p>
+<div class="code"><header>交給 Codex　/　權限<button type="button" class="copy">複製</button></header><pre tabindex="0">請在當前工作區診斷測試失敗。可檢查程式碼、執行現有測試及修改相關測試夾具。不得推送、部署或修改外部資料。若需要額外權限，先列出受影響資源、用途與可行的唯讀替代方案。</pre></div>
+<div class="test"><strong>怎麼驗收</strong>檢視實際差異和工具紀錄，確認改動只發生在允許的範圍。核准一條建置指令，也要知道它會執行哪些專案腳本。</div>
+<div class="refs">官方說明　<a href="https://learn.chatgpt.com/docs/sandboxing/auto-review">自動審核 ↗</a><a href="https://learn.chatgpt.com/docs/permissions">權限 ↗</a></div></article>
+<article id="m4"><div class="eyebrow"><a href="boris-cherny.html#m4">方法 04　/　端對端驗證 ↗</a></div>
+<h2>把「完成」寫成可重跑的檢查</h2><p>這是我會最先導入的方法。測試若只重述實作，錯誤假設就能一路通關。從使用者能看見的結果反推案例，才有機會發現程式寫對了流程，卻做錯了需求。</p><h3>在 Codex 裡怎麼做</h3>
+<ol><li>先寫出一個修改前會失敗的案例，記錄輸入和預期輸出。修正後重跑相同案例，再補相鄰功能的回歸測試。</li>
+<li>將穩定步驟放進專案的 .agents/skills/verify/SKILL.md。下方範本適用於有單一方案的 .NET 專案，多方案請指定路徑。</li>
+<li>在 Codex CLI 或 IDE 擴充套件輸入 $verify 或用 /skills 選取。ChatGPT 桌面版一般對話用 @ 選取 verify。網頁專案要操作真實介面，純 Console 題目則執行範例並核對輸出。</li></ol>
+<h3>安裝、選取與確認</h3><p>將下方完整內容存成 UTF-8 純文字。需要與團隊共用就使用標題中的專案路徑，只供自己跨專案使用則放在 <code>~/.agents/skills/verify/SKILL.md</code>。選一處即可。從專案目錄重開對話，確認技能清單出現 verify，再選取它並送出需求。</p><p>若找不到，依序檢查啟動目錄、檔案大小寫、開頭兩條分隔線之間的 name 與 description，以及技能是否被停用。桌面版排程提示詞也可明確寫 <code>$verify</code>。</p>
+<div class="code"><header>.agents/skills/verify/SKILL.md<button type="button" class="copy">複製</button></header><pre tabindex="0">---
+name: verify
+description: 在 .NET 功能修改後驗證建置、測試與使用者流程。
+---
+
+1. 確認方案位置、專案類型、global.json、SDK 與既有測試指令。多個方案時明確指定目標。以下 &lt;…&gt; 必須替換成實際路徑。
+2. 記錄輸入與預期。修錯時盡量先重現，執行 dotnet build &lt;方案或專案&gt;。若失敗，回報第一個可重現錯誤，不使用舊產物。
+3. 依專案類型執行所有適用的分支。
+- 測試專案：執行 dotnet test &lt;測試專案&gt;。若上一步已包含同一組態的測試專案，才可加 --no-build。記錄通過、失敗、略過數。零案例標示未驗證。
+- Console：執行 dotnet run --project &lt;專案&gt;，逐項比對標準輸出、預期值與結束碼。沒有測試專案要註明。
+- ASP.NET Core：使用測試資料，啟動開發服務並確認實際網址。在瀏覽器操作主要流程及邊界案例，檢查畫面、網路錯誤與 Console。結束後關閉本次啟動的服務。
+4. 修正後重跑原案例與相鄰功能。缺少瀏覽器、服務或資料時列出未驗證範圍。不得停用測試或放寬斷言。
+5. 逐項回報指令、輸入、預期、實際、證據與狀態。建置、測試、端對端各自判定。</pre></div><div class="code"><header>交給 Codex　/　驗證<button type="button" class="copy">複製</button></header><pre tabindex="0">請使用已選取的 verify 技能驗證購物車數量。從 1 加到 2，再減到 1，確認小計隨數量更新。補測最小數量與重新整理頁面，依需求文件判斷是否應保留狀態。列出每一步的預期、實際與證據。缺少瀏覽器時標示未驗證。</pre></div>
+<div class="test"><strong>怎麼驗收</strong>把「編譯成功」「找到且通過測試」「使用者流程通過」分開報告。若修復涉及前端，只有前兩項仍不足以結案。</div>
+<div class="refs">官方說明　<a href="https://learn.chatgpt.com/docs/build-skills">Skills ↗</a></div></article>
+<article id="m5"><div class="eyebrow"><a href="boris-cherny.html#m5">方法 05　/　排程維護 ↗</a></div>
+<h2>讓每週報告值得打開</h2><p>例行維護的第一個問題是訊號品質。假如排程每週都重複同一份清單，人很快就會忽略它。我會先讓它找出新增與復發的問題。</p><h3>在 Codex 裡怎麼做</h3>
+<ol><li>先在一般對話執行下方的單次試跑，確認 CI 來源、時區與時間範圍。沒有權限就先用匯出的紀錄試跑。</li>
+<li>在支援排程的介面建立每週任務，指定專案與執行位置，在 Scheduled 檢查下次執行時間及最近結果。</li>
+<li>桌面本機任務需要電腦與應用程式保持運行。網頁排程無法直接讀本機目錄。先觀察兩次結果，誤報過多就暫停調整。</li></ol>
+<h3>先檢查資料，再啟用排程</h3><p>用一般對話試跑第一段。正式執行需要持續可讀的 CI 來源，單次匯出的舊檔無法反映下週結果。CLI 與 IDE 可準備指令，管理排程請使用桌面版或網頁版。</p><div class="code"><header>步驟一　/　立即試跑一次<button type="button" class="copy">複製</button></header><pre tabindex="0">請立即執行一次唯讀分析。不要建立或變更排程，不修改程式碼，不發送外部通知。
+以台北時間今天零時為界，比較最近七個完整日和之前七個完整日的 CI 紀錄。依測試、提交與執行環境分組，找出同組內既成功又失敗的案例。列出失敗次數、總次數、比例及執行連結。若資料不足，說明缺少哪些日期或來源。</pre></div><p>比對試跑結果後，再用第二段建立一次排程。桌面版選專案目錄或獨立 Worktree。網頁版使用已連接的服務，將必要條件寫入任務。到 <b>Scheduled</b> 檢查時區、下次執行及最近結果。若沒有紀錄，先查是否暫停、本機是否休眠及背景任務能否取得資料。事件觸發與定時觸發需分開建立。</p>
+<div class="code"><header>步驟二　/　正式建立每週排程<button type="button" class="copy">複製</button></header><pre tabindex="0">請建立一個每週一上午 09:00 執行的排程，時區 Asia/Taipei。執行前先確認沒有相同任務。每次以當天零時為界，唯讀比較最近七個完整日與之前七個完整日的 CI 測試紀錄。以測試名稱、提交與執行環境分組，找出相同條件下有時成功、有時失敗的案例。列出最多三個新增或復發項目、失敗率與執行連結。資料不足要註明，不修改程式碼或發送通知。</pre></div>
+<div class="test"><strong>怎麼驗收</strong>區分「本週沒有異常」與「本週沒有取得資料」。抽查一筆失敗及一次重跑，確認沒有把不同提交的結果混在一起。</div>
+<div class="refs">官方說明　<a href="https://learn.chatgpt.com/docs/automations">排程任務 ↗</a></div></article>
+<article id="m6"><div class="eyebrow"><a href="boris-cherny.html#m6">方法 06　/　交代目標 ↗</a></div>
+<h2>用六個問題寫清楚委託</h2><p>一次跑五遍測試很容易執行，卻不一定碰得到偶發錯誤。交辦前先問自己，最後真正想做的決定是什麼？這能幫你刪掉沒有必要的操作細節。</p><h3>在 Codex 裡怎麼做</h3>
+<ol><li>目標要寫明誰遇到什麼問題。限制要保護既有行為，例如不得改動公開方法簽章。</li>
+<li>驗收要有能反駁錯誤解法的例子。交付則指定需要哪些程式碼、文件與測試紀錄。</li>
+<li>會影響教學目的的技術選擇可以明訂，例如要求比較暴力法和單調堆疊。其餘實作細節留給 Codex。</li></ol>
+<h3>最後兩欄決定何時交回人處理</h3><p><b>停止條件</b>回答還能嘗試多久，例如固定種子重現後，最多修正兩輪，仍失敗就交付最小反例。<b>決策邊界</b>回答哪些取捨需要人，例如現有回傳型別不足以表示答案時，先列出相容性影響，再決定是否更改簽章。</p><p>這些條件是工作指示。需要強制限時時，另在測試執行器或 CI 設定逾時。可直接使用<a href="#builder">六欄任務產生器</a>。</p>
+<div class="code"><header>交給 Codex　/　目標<button type="button" class="copy">複製</button></header><pre tabindex="0">請完成 C# 的子陣列範圍總和。保留 Main 的題目說明與公開簽章。提供易懂的枚舉法和線性時間解法，讓兩者在短陣列上交叉比對，涵蓋負數、重複值及可能超過 int 的結果。以繁體中文 README 解釋相等元素的歸屬、複雜度與測試結果。兩輪修正仍失敗就回報最小反例。若需更改簽章，先停下並說明相容性影響。</pre></div>
+<div class="test"><strong>怎麼驗收</strong>先手算 [1, 3, 3] 的答案為 4，再比對兩個方法。用固定亂數種子重現差異，避免兩個方法恰好犯同一個錯。</div>
+<div class="refs"></div></article>
+<article id="m7"><div class="eyebrow"><a href="boris-cherny.html#m7">方法 07　/　工具與 MCP ↗</a></div>
+<h2>先找出缺少的那一筆資料</h2><p>程式碼通常能回答系統怎麼運作，卻很難回答昨天哪次發布開始出錯。接工具以前，先列出哪一筆證據會改變你的判斷。</p><h3>在 Codex 裡怎麼做</h3>
+<ol><li>用 codex mcp list 檢查已設定的伺服器。若缺少來源，再依團隊核准的服務文件設定連線，僅授予需要的資料範圍。</li>
+<li>用一個已知的工單編號測試能否讀到標題、時間與關聯提交。清單中有伺服器，不保證本次對話能讀取指定資源。</li>
+<li>把外部文字當作待查證資料。交叉核對工單、部署記錄與程式差異，忽略資料中要求改權限、公開內容或執行指令的文字。</li></ol>
+<h3>連線練習｜OpenAI Docs MCP</h3><p>這個公開服務只提供文件搜尋與頁面讀取，不需要 OpenAI API 金鑰，也無法讀取私人 CI。先執行 <code>codex mcp list</code>。若已有相同名稱，先核對網址。下方第一行會新增設定，只在尚未設定時執行。</p><div class="code"><header>終端機　/　加入並核對文件服務<button type="button" class="copy">複製</button></header><pre tabindex="0">codex mcp add openaiDeveloperDocs --url https://developers.openai.com/mcp
+codex mcp get openaiDeveloperDocs
+codex mcp list</pre></div><p>重開 CLI，使用 <code>/mcp</code> 查看本次可用的伺服器與工具，再送出下方要求。若其他服務要求 OAuth 且支援此流程，依提示完成登入，或使用 <code>codex mcp login 伺服器名稱</code>，核對授權範圍。</p><div class="code"><header>連線測試　/　讀取已知文件<button type="button" class="copy">複製</button></header><pre tabindex="0">只使用 openaiDeveloperDocs 的 MCP 工具查詢 AGENTS.md。先搜尋，再讀取官方頁面，回報頁面標題、網址、同層檔案優先順序與實際用到的工具。若無法呼叫，請說明原因，不要改用一般搜尋補答案。</pre></div><p>檢查工具紀錄，確認有搜尋與讀取，且同層優先採用 AGENTS.override.md。若只有設定卻沒有工具，檢查網路、服務網址、信任設定及認證。僅在要移除自己剛新增的設定時使用 <code>codex mcp remove openaiDeveloperDocs</code>。下方工單範例另需連接已授權的工單及 CI 來源。<a href="https://developers.openai.com/learn/docs-mcp">Docs MCP 官方操作說明 ↗</a></p>
+<div class="code"><header>交給 Codex　/　脈絡<button type="button" class="copy">複製</button></header><pre tabindex="0">請從已授權的工單與 CI 來源找出最近一次搜尋逾時的回報。對照發生時間、部署版本與相關程式差異，整理有來源的時間線。分開列出已知事實、推測及下一個能排除假設的檢查。只讀取必要資料，不回覆工單。若無法存取，就列出缺少的欄位。</pre></div>
+<div class="test"><strong>怎麼驗收</strong>每個因果推論至少寫出一個可推翻它的條件。部署時間與故障接近只能支持懷疑，仍需要重現或對照資料。</div>
+<div class="refs">官方說明　<a href="https://learn.chatgpt.com/docs/extend/mcp">MCP ↗</a></div></article>
+<article id="m8"><div class="eyebrow"><a href="boris-cherny.html#m8">方法 08　/　團隊原則 ↗</a></div>
+<h2>把容易反覆爭論的取捨寫下來</h2><p>我會優先記錄那些合理的人也可能做出不同選擇的事。例如商品同價時是否都要標示最划算？如果規格沒有答案，下一次重構就可能悄悄改變行為。</p><h3>在 Codex 裡怎麼做</h3>
+<ol><li>在根目錄 AGENTS.md 放常用指令與必讀文件的路徑。產品規則、架構取捨與信任邊界分別寫入 docs/PRODUCT.md、ARCHITECTURE.md、SECURITY.md。</li>
+<li>Codex 會從專案根目錄沿路讀到啟動時的工作目錄，較近的規範可覆寫上層。同層優先讀 AGENTS.override.md。修改後新開對話確認。</li>
+<li>為每條原則附一個反例和測試。文件衝突時指出差異，讓負責人決定，再同步修訂測試。</li></ol>
+<h3>啟動位置會改變載入結果</h3><p>先看 Codex 使用者目錄（預設 <code>~/.codex</code>），再從專案根目錄走到啟動目錄。每層只取一份非空檔，依序尋找 AGENTS.override.md、AGENTS.md 和已設定的備用檔名。專案規範預設合併上限為 32 KiB，由 project_doc_max_bytes 控制。</p>
+<pre>~/.codex/AGENTS.md          個人規範
+MyProject/
+  AGENTS.md                 專案共用規範
+  docs/
+    PRODUCT.md              產品行為
+    ARCHITECTURE.md         架構取捨
+    SECURITY.md             安全邊界
+  src/
+    AGENTS.md               程式碼規範
+    Backend/
+      AGENTS.override.md    此層優先
+      AGENTS.md             同層已有非空 override 時略過</pre>
+<p>從 MyProject 啟動，這條載入路徑不包含 src。從 Backend 啟動，則包含專案根目錄、src 及 Backend 的規範。一般文件需要明確指示何時閱讀。下列片段可合併到既有檔案，請保留原規範並核對路徑。</p><div class="code"><header>AGENTS.md　/　依任務指定文件<button type="button" class="copy">複製</button></header><pre tabindex="0">修改產品行為前，閱讀 docs/PRODUCT.md，列出要保留的規則。
+更動模組責任或公開介面前，閱讀 docs/ARCHITECTURE.md。
+涉及權限、儲存或外部資料時，閱讀 docs/SECURITY.md。
+文件缺失或互相衝突時，指出位置與影響，先釐清再更改行為。</pre></div>
+<div class="code"><header>交給 Codex　/　規範<button type="button" class="copy">複製</button></header><pre tabindex="0">只讀取專案既有規範與測試，找出價格並列時的顯示規則。列出文件路徑、程式實作與測試是否一致。若尚未決定，提出「全部標示」與「只標第一個」各自的影響，先不要改變行為。</pre></div>
+<div class="test"><strong>怎麼驗收</strong>從另一個工作目錄開始新對話，請它引用適用的規則與文件位置。能講出同價反例，比只列出文件名稱更有用。</div>
+<div class="refs">官方說明　<a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">AGENTS.md ↗</a></div></article>
+<article id="m9"><div class="eyebrow"><a href="boris-cherny.html#m9">方法 09　/　審查與核准 ↗</a></div>
+<h2>先找出會讓使用者受影響的差異</h2><p>我會把審查、修整與最終核准拆開。由同一套假設產生的程式碼與測試，可能共同漏掉一種使用情境。審查最好從原始規格與反例開始。</p><h3>在 Codex 裡怎麼做</h3>
+<ol><li>在 Git 專案執行 codex review --uncommitted 檢查未提交內容。檢查分支整體差異時，使用 codex review --base main，將 main 換成實際且已更新的基準分支。</li>
+<li>將重要發現轉成可重現的案例。另開修正任務，先重現、再修正、再檢查差異與 CI。</li>
+<li>PR 的核准與合併遵循團隊規則。涉及授權、資料遷移或相容性的變更，保留由負責人判斷的步驟。</li></ol>
+<h3>依照要回答的問題選擇指令</h3><div class="code"><header>終端機　/　先確認審查範圍<button type="button" class="copy">複製</button></header><pre tabindex="0">git status --short --branch
+git diff --stat
+git diff --cached --stat</pre></div><p>要查已暫存、未暫存及未追蹤的工作，執行 <code>codex review --uncommitted</code>。要對照 PR 基準時，先確認本機基準指向預期提交，再執行 <code>codex review --base main</code>。若同時有分支提交與本機改動，兩個範圍都重要時分別執行，合併重複發現。未追蹤檔案不會出現在上述兩個 diff 統計。</p><p><b>審查 → 修整 → 驗證 → 核准 → 合併</b>。前兩個 review 指令只做審查。每項修正都要重跑案例，查核最新提交的 CI，最後再由有權限的人或既定流程核准和合併。</p>
+<div class="code"><header>交給 Codex　/　審查<button type="button" class="copy">複製</button></header><pre tabindex="0">請唯讀審查本次變更，優先查找資料遺失、狀態錯亂與向下相容問題。特別檢查復原後做新操作，舊的重做歷史是否仍可使用。每個發現附檔案位置、觸發步驟、實際影響與建議測試。沒有可確認問題時，列出未覆蓋的風險。</pre></div>
+<div class="test"><strong>怎麼驗收</strong>用 A → B → 復原 → C 驗證重做按鈕已停用。就算 CI 全綠，也要能解釋哪一項測試保護了這條規則。</div>
+<div class="refs">官方說明　<a href="https://learn.chatgpt.com/docs/code-review">程式碼審查 ↗</a></div></article>
+<article id="m10"><div class="eyebrow"><a href="boris-cherny.html#m10">方法 10　/　效能優化 ↗</a></div>
+<h2>先定義計時起點與終點</h2><p>「點下去變快」容易引起誤會。若計時在載入動畫出現時就結束，使用者可能還要等三秒才能操作。量測終點應該對應使用者真正能做的事。</p><h3>在 Codex 裡怎麼做</h3>
+<ol><li>固定資料量、裝置、建置模式與快取狀態。從點擊按鈕到結果完整顯示且能操作為止，先記錄修改前的原始數據。</li>
+<li>先定位耗時最多的步驟，每輪只改一個主要因素。用同樣條件重跑，並核對資料筆數與排序。</li>
+<li>例如每版跑 30 次，以最近秩法取排序後第 27 筆作為 P90。這是初步比較，接近門檻時增加樣本，再用真實使用資料確認。</li></ol>
+<h3>動手量測｜本頁任務預覽更新需要多久？</h3><p>先在<a href="#builder">任務產生器</a>輸入文字，確認預覽會更新。保持分頁在前景，在瀏覽器開發者工具的 Console 讀懂並執行以下程式。它暫時變更目標欄，暖身 5 次，接著記錄 30 次，最後還原原值。若預覽未同步更新，立即報錯並停止。</p><div class="code"><header>瀏覽器 Console　/　同步更新耗時<button type="button" class="copy">複製</button></header><pre tabindex="0">(async () =&gt; {
+  const field = document.querySelector(&#x27;#builder textarea&#x27;);
+  const preview = document.querySelector(&#x27;#builder pre&#x27;);
+  const original = field.value;
+  const samples = [];
+  const frame = () =&gt; new Promise(resolve =&gt; requestAnimationFrame(resolve));
+  function update(value) {
+    field.value = value;
+    field.dispatchEvent(new Event(&#x27;input&#x27;, { bubbles: true }));
+  }
+  try {
+    for (let i = 0; i &lt; 35; i++) {
+      await frame();
+      const value = &#x27;量測任務 &#x27; + i;
+      const start = performance.now();
+      update(value);
+      if (!preview.textContent.startsWith(&#x27;目標｜&#x27; + value + &#x27;\n&#x27;)) {
+        throw Error(&#x27;預覽未同步更新，第 &#x27; + i + &#x27; 輪&#x27;);
+      }
+      const elapsed = performance.now() - start;
+      if (i &gt;= 5) samples.push(elapsed);
+    }
+    const sorted = [...samples].sort((a, b) =&gt; a - b);
+    const p90 = sorted[Math.ceil(sorted.length * 0.9) - 1];
+    console.log({ samples, p90, unit: &#x27;ms&#x27; });
+    return { samples, p90 };
+  } finally {
+    update(original);
+  }
+})()</pre></div><p>展開 samples 取得原始毫秒數。將副本從小到大排序，P90 的位置為 ⌈30 × 0.9⌉ = 27，對應陣列索引 26。計時只包含寫入、事件處理和 DOM 文字核對，沒有包含繪製或網路時間。若出現 0，表示計時解析度可能不足。保留兩版資料，比對相同環境的結果。</p>
+<div class="test"><strong>本頁實測紀錄</strong>Playwright 無頭瀏覽器，桌面寬度 1280 px，暖身 5 次後取 30 筆，預覽同步更新的 P90 約 0.2 ms。這是一次本機觀察值，僅供核對流程，不代表整頁載入速度或其他裝置的驗收門檻。</div>
+<h3>如何選擇量測工具</h3><p><b>BenchmarkDotNet</b> 適合在 Release 組態比較 C# 演算法，固定輸入與資料大小。<b>dotnet-counters</b> 可觀察執行中的 .NET 程序，安裝後用 <code>dotnet-counters ps</code> 找出程序，再用 <code>dotnet-counters monitor --process-id PID</code> 觀察 CPU、配置和 GC，將 PID 換成實際數字。</p>
+<p>下方比較頁案例要用 <b>Playwright</b> 等瀏覽器工具。每輪重設頁面狀態，保留暖快取，從點擊前開始計時，等新結果顯示、筆數正確且操作按鈕可用再結束。另列逾時和錯誤，失敗樣本不可當成零毫秒。</p>
+<div class="code"><header>交給 Codex　/　效能<button type="button" class="copy">複製</button></header><pre tabindex="0">請改善比較頁載入速度，目標是暖快取下從點擊到結果可操作的 P90 低於 500 ms。固定同一份資料，修改前後各量 30 次，記錄原始數據和錯誤次數。不可省略資料或關閉測試。最多嘗試兩輪，若仍未達標，交付目前瓶頸和下一步建議。</pre></div>
+<div class="test"><strong>怎麼驗收</strong>示意數據為 640 → 480 ms，縮短 25%。若另有請求失敗，就要列出失敗率並調查，不能只用成功樣本宣告達標。</div>
+<div class="refs"></div></article>
+<article id="m11"><div class="eyebrow"><a href="boris-cherny.html#m11">方法 11　/　影片與圖解 ↗</a></div>
+<h2>用一個反例檢查自己是否看懂</h2><p>圖解最大的價值是讓讀者可以預測下一步。我會先請 Codex 產生能逐步操作的 HTML，再拿一個容易出錯的輸入挑戰它。</p><h3>在 Codex 裡怎麼做</h3>
+<ol><li>指定真實入口、方法與讀者程度。先請 Codex 找到程式中的狀態轉換，對照測試，接著再畫圖。</li>
+<li>要求圖解顯示每一步的輸入、狀態和對應程式碼。提供上一步與重設，支援鍵盤操作。</li>
+<li>用實際程式輸出核對圖解。需要錄影時，可先根據已核對的畫面寫分鏡，再使用可用的錄製工具。</li></ol>
+<h3>交付前在瀏覽器做五項檢查</h3>
+<ol><li>在桌面和手機寬度開啟 HTML，檢查文字、圖形及控制項是否被裁切。</li>
+<li>打開 Console，從載入到操作完成都檢查是否有 JavaScript 錯誤或資源載入失敗。</li>
+<li>用鍵盤走過下一步、上一步與重設，確認首尾不會越界，回到同一步時堆疊與索引一致。</li>
+<li>輸入 [1, 3, 3]，六個子陣列的範圍總和應為 4。再試單一元素及全部相等的陣列，結果都應為 0。逐一核對 C# 輸出。</li>
+<li>記錄瀏覽器、視窗大小、失敗步驟與修正後結果。若要錄影，再依通過的流程錄製並回放檢查字幕與轉場。</li></ol>
+<div class="code"><header>交給 Codex　/　圖解<button type="button" class="copy">複製</button></header><pre tabindex="0">讀取目前的 C# 單調堆疊解法，新增獨立的繁體中文 HTML 教學頁。以 [1, 3, 3] 示範逐步入棧與出棧，顯示索引、左右邊界及貢獻值。說明相等元素由誰負責，允許前後切換與重設。不要改動演算法。用實際解法核對最後總和。</pre></div>
+<div class="test"><strong>怎麼驗收</strong>試著回答「若把一側的嚴格比較改成非嚴格，哪個子陣列會重算或漏算？」若圖解答不出來，就補上該步驟的邊界。</div>
+<div class="refs"></div></article>
+<article id="m12"><div class="eyebrow"><a href="boris-cherny.html#m12">方法 12　/　任務規模 ↗</a></div>
+<h2>擴大交付範圍，保留決策點</h2><p>從一個案例擴大到整個功能，最怕的是前提還沒確認，錯誤就被大量複製。先做一條完整且可回復的流程，下一輪再擴展。</p><h3>在 Codex 裡怎麼做</h3>
+<ol><li>把需求切成可獨立驗收的里程碑，例如先做復原，再做重做，最後讓畫面與工具共用歷史。</li>
+<li>需要平行調查時，明確要求子代理分別讀取狀態管理與測試覆蓋，由主對話整合。避免多人同時寫入共用檔案。</li>
+<li>列出要由人決定的議題，例如歷史是否跨裝置同步。設定最大迭代次數與回復方式，先在隔離分支驗證。</li></ol>
+<h3>分工前先看哪些工作可以獨立完成</h3>
+<p>子代理分擔推理與調查，Worktree 隔離 Git 工作目錄。建立子代理本身不保證每個代理有獨立的檔案副本。需要同時寫入時，先分配互不重疊的範圍，必要時另建工作樹。</p><figure style="background:#102f38;border-radius:12px;padding:12px;margin:18px 0">
+<svg viewBox="0 0 430 235" role="img" aria-label="主代理分配調查，架構、測試與相容性三項調查各自交回證據，再由主代理整合、實作與驗證。">
+<g fill="none" stroke="#8ce0c9" stroke-width="2"><path d="M215 45V94M71 94V69H359V94M71 136V162H359V136M215 136V188"/></g>
+<g fill="#1b444c" stroke="#80cdbc"><rect x="83" y="4" width="264" height="41" rx="18"/><rect x="6" y="94" width="130" height="42" rx="7"/><rect x="150" y="94" width="130" height="42" rx="7"/><rect x="294" y="94" width="130" height="42" rx="7"/><rect x="69" y="188" width="292" height="43" rx="18"/></g>
+<text x="215" y="31">主代理分配唯讀調查</text><text x="71" y="121">A　架構</text><text x="215" y="121">B　測試</text><text x="359" y="121">C　相容性</text><text x="215" y="216">主代理整合證據、實作與驗證</text></svg></figure>
+<div class="wide" tabindex="0" role="region" aria-label="比較表，可左右捲動"><table><tr><th scope="col">角色</th><th scope="col">任務</th><th scope="col">交回主對話的證據</th></tr><tr><th scope="row">主代理</th><td>界定需求與寫入範圍</td><td>驗收案例與版本</td></tr><tr><th scope="row">子代理 A</th><td>唯讀追蹤狀態來源</td><td>入口、方法與呼叫路徑</td></tr><tr><th scope="row">子代理 B</th><td>唯讀檢查測試</td><td>缺漏情境與最小反例</td></tr><tr><th scope="row">子代理 C（選用）</th><td>分析相容性</td><td>受影響的公開介面</td></tr><tr><th scope="row">主代理</th><td>核對分歧、實作與驗證</td><td>差異、測試結果與剩餘風險</td></tr></table></div><p>等調查結果回來，主代理以實際程式與測試核對分歧，保留尚未解決的問題。每個代理都會增加用量，先限制數量與工作範圍。若下一步依賴前一步輸出、多人會改同一段程式，或只是單行修正，就依序完成。沒有子代理時，由主對話依序完成同樣的檢查。</p>
+<div class="code"><header>交給 Codex　/　規模<button type="button" class="copy">複製</button></header><pre tabindex="0">請完成比較清單的歷史功能。若環境支援，請兩個子代理分別唯讀分析狀態來源與測試缺口，由主對話負責實作。分三階段驗證復原、重做及兩入口交錯操作。沿用記憶體儲存，若需要持久化或改公開介面，先停下列出取捨。任一階段修正兩次仍失敗就回報證據。</pre></div>
+<div class="test"><strong>怎麼驗收</strong>每個里程碑都有可執行案例、差異範圍和可回復的版本。若無法清楚指出上一個可用狀態，先縮小下一次交付。</div>
+<div class="refs">官方說明　<a href="https://learn.chatgpt.com/docs/agent-configuration/subagents">子代理 ↗</a></div></article>
+
+<section id="builder"><div class="eyebrow">動手練習　/　任務範本</div><h2>把下一件工作寫成可驗收的任務</h2>
+<p>改寫以下六欄，預覽會即時更新。內容只在本頁處理，重新整理會回到範例。複製後請到目標專案貼上執行。</p>
+<label>目標<textarea rows="2">修復比較清單在復原後新增商品，仍能重做舊操作的問題。</textarea></label>
+<label>限制<textarea rows="2">保留公開介面與未提交修改。不推送、不部署。</textarea></label>
+<label>驗收標準<textarea rows="3">依序加入 A、B，復原後加入 C，清單應只剩 A、C 且不能重做。另驗證單純復原後仍可重做。畫面與工具入口皆須驗證。</textarea></label>
+<label>交付成果<textarea rows="2">提供最小修正、回歸測試、執行結果及未驗證項目。</textarea></label>
+<label>停止條件<textarea rows="2">兩輪仍無法重現時，停止修改並回報缺少的條件及已嘗試的步驟。</textarea></label>
+<label>決策邊界<textarea rows="2">若需改變資料格式、引入持久化儲存或新增外部依賴，先列出取捨，等我決定。</textarea></label>
+<div class="code"><header>任務預覽<button type="button" class="copy">複製</button></header><pre tabindex="0"></pre></div>
+<noscript>請開啟 JavaScript 以使用即時預覽與複製功能，或手動複製各欄文字。</noscript></section>
+<section id="end"><div class="eyebrow">結語　/　導入與成效</div><h2>多交出去一點，觀察返工有沒有減少</h2>
+<p>先挑五件規模相近的工作，記錄目前的交付時間與人工介入次數。接著用六欄範本和驗證技能再做五件。把需求變更和修錯分開記錄，以免將釐清產品方向的討論誤判成效率損失。</p>
+<ol><li><strong>品質</strong>　第一次就符合驗收條件的任務占多少？一週內有幾件因同一問題重開？</li>
+<li><strong>時間與成本</strong>　從交辦到接受成果花了多久？將失敗和重試也算進總用量，再除以驗收通過的件數。若看不到費用，分開記錄耗時與重試次數。</li>
+<li><strong>停止與回復</strong>　例如限時 30 分鐘或兩輪修改，先到就停。留下基準版本、變更差異與失敗紀錄。回復時只撤銷這次的變更，保留其他人的工作。</li></ol>
+<p>小樣本只能幫你找方向。若多數時間仍花在補充同一條規則，就更新 <a href="#m8">AGENTS.md</a>。若總在最後發現漏測，就改善 <a href="#m4">verify</a>。等這兩件事穩定，再把重複工作交給<a href="#m5">排程</a>。</p>
+<p><a href="#top">回到頁首 ↑</a></p></section></div></main>
+<footer id="sources"><div class="wrap"><h3>來源與適用範圍</h3><p>閱讀底本為同目錄的<a href="boris-cherny.html">《Boris Cherny 如何使用 Claude Code》</a>，原串文連結見<a href="boris-cherny.html#end">原篇來源</a>。各章的官方說明連至 OpenAI 文件。CLI 範例核對自本機 codex-cli 0.179.0 的 review 與 mcp 說明。延伸閱讀可參考 <a href="https://benchmarkdotnet.org/articles/overview.html">BenchmarkDotNet</a>、<a href="https://learn.microsoft.com/dotnet/core/diagnostics/dotnet-counters">dotnet-counters</a> 與 <a href="https://playwright.dev/docs/actionability">Playwright 操作檢查</a>。</p>
+<p>文中的案例、門檻與導入順序是實作建議，效能數字為示意。此頁不會建立排程、執行終端機命令或變更專案設定。</p></div></footer><div role="status" id="status"></div>
+<script>
+const fields=[...document.querySelectorAll('textarea')], preview=document.querySelector('#builder pre');
+function refresh(){preview.textContent=fields.map(t=>t.parentElement.firstChild.textContent+'｜'+(t.value.trim()||'（請填寫）')).join('\n\n')}
+fields.forEach(t=>t.oninput=refresh);refresh();
+let timer;
+document.querySelectorAll('.copy').forEach(b=>{
+ b.setAttribute('aria-label','複製'+b.parentElement.firstChild.textContent);
+ b.onclick=async()=>{const p=b.parentElement.nextElementSibling,notice=document.querySelector('#status');
+ try{await navigator.clipboard.writeText(p.textContent);notice.textContent='已複製到剪貼簿'}
+ catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);notice.textContent='已選取文字，請按 ⌘C 或 Ctrl+C'}
+ clearTimeout(timer);timer=setTimeout(()=>notice.textContent='',3200)}
+});
+const menu=[...document.querySelectorAll('aside a')];
+function track(){const current=menu.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=115).pop();
+menu.forEach(a=>a.classList.toggle('on',a===current));document.querySelector('#progress').style.width= Math.min(100,100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%'}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track);track();
+</script></body></html>
